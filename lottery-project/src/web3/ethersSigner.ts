@@ -1,0 +1,21 @@
+import { contractAddress, contractABI } from "./ethersProvider";
+import { BrowserProvider, Contract } from "ethers";
+
+
+// Creating Provider but this time for Signer (to sign transactions).
+const provider = new BrowserProvider((window as any).ethereum);
+
+// Getting Signer from the Provider
+const signer = await provider.getSigner();
+
+// Creating Contract Object
+const contract = new Contract(contractAddress, contractABI, signer);
+
+
+// Writing Data to the Contract (Example: participate function).
+// Participate In Lottery Function:
+export const participateInLottery = async (name: string) => {}
+
+// Pick Winner Function:
+export const pickWinner = async () => {}
+

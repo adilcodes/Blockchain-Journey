@@ -1,20 +1,16 @@
 import { useState } from "react";
 import MainLayout from "../layouts/MainLayout";
+import EthersProvider from "../web3/ethersProvider";
 
 type participant = {
   name: string;
-  address: string;
-  date: string;
+  playerAddress: string;
 };
-
-const participants: participant[] = [
-  { name: "Alice", address: "0x123...abc", date: "2025-10-24" },
-  { name: "Bob", address: "0x456...def", date: "2025-10-24" },
-  { name: "Charlie", address: "0x789...ghi", date: "2025-10-24" },
-];
 
 function Home() {
   const [name, setName] = useState<string>("");
+  const contractData = EthersProvider();
+
   return (
     <MainLayout>
       <div className="mb-8">
@@ -48,17 +44,13 @@ function Home() {
                 <th className="py-2 px-4 text-left font-medium text-gray-700">
                   Address
                 </th>
-                <th className="py-2 px-4 text-left font-medium text-gray-700">
-                  Date
-                </th>
               </tr>
             </thead>
             <tbody>
-              {participants.map((p: participant, idx: number) => (
+              {contractData?.players?.map((p: participant, idx: number) => (
                 <tr key={idx} className="border-t">
-                  <td className="py-2 px-4">{p.name}</td>
-                  <td className="py-2 px-4">{p.address}</td>
-                  <td className="py-2 px-4">{p.date}</td>
+                  <td className="py-2 px-4 min-w-[200px]">{p.name}</td>
+                  <td className="py-2 px-4">{p.playerAddress}</td>
                 </tr>
               ))}
             </tbody>
