@@ -1,6 +1,7 @@
 import { useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import EthersProvider from "../web3/ethersProvider";
+import { participateInLottery } from "../web3/ethersSigner";
 
 type participant = {
   name: string;
@@ -9,7 +10,7 @@ type participant = {
 
 function Home() {
   const [name, setName] = useState<string>("");
-  const contractData = EthersProvider();
+  const { players: participants } = EthersProvider();
 
   return (
     <MainLayout>
@@ -25,15 +26,26 @@ function Home() {
           onChange={(e) => setName(e.target.value)}
         />
         <button
-          className="w-full mt-4 bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition cursor-not-allowed"
-          disabled
+          className={`w-full mt-4 bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition ${
+            !name
+              ? "cursor-not-allowed opacity-50"
+              : "cursor-pointer opacity-100"
+          }`}
+          disabled={!name}
+          onClick={() => participateInLottery(name)}
         >
-          Enter in the Lottery
+          Participate in the Lottery
         </button>
       </div>
 
       <div>
-        <h2 className="text-lg font-semibold mb-4">Participants</h2>
+        <div className="relative flex items-center mb-4">
+          <h2 className="text-lg font-semibold">Participants</h2>
+          {/* Circular spinner On Loading */}
+          {!participants && (
+            <div className="absolute left-[102px] mt-px w-[13px] h-[13px] border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+          )}
+        </div>
         <div className="overflow-x-auto">
           <table className="min-w-full bg-white border border-gray-200 rounded">
             <thead>
@@ -46,14 +58,16 @@ function Home() {
                 </th>
               </tr>
             </thead>
-            <tbody>
-              {contractData?.players?.map((p: participant, idx: number) => (
-                <tr key={idx} className="border-t">
-                  <td className="py-2 px-4 min-w-[200px]">{p.name}</td>
-                  <td className="py-2 px-4">{p.playerAddress}</td>
-                </tr>
-              ))}
-            </tbody>
+            {participants?.length && (
+              <tbody>
+                {participants?.map((p: participant, idx: number) => (
+                  <tr key={idx} className="border-t">
+                    <td className="py-2 px-4 min-w-[200px]">{p.name}</td>
+                    <td className="py-2 px-4">{p.playerAddress}</td>
+                  </tr>
+                ))}
+              </tbody>
+            )}
           </table>
         </div>
       </div>

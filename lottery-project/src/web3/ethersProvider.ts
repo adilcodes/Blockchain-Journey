@@ -5,7 +5,11 @@ import { JsonRpcProvider, Contract } from "ethers";
 type ContractDataType = {
   manager: string;
   players: Array<{ name: string; playerAddress: string }>;
-  winner: { name: string; playerAddress: string };
+};
+
+type Winner = {
+  name: string;
+  playerAddress: string;
 };
 
 // Creating Provider to query/read the Ethereum network.
@@ -14,7 +18,8 @@ const provider: any = new JsonRpcProvider(
 );
 
 // Deployed Contract Address and ABI
-export const contractAddress: string = "0x47fe49286cc9d113a1d67e0a6da57a70682ea3ae";
+export const contractAddress: string =
+  "0x47fe49286cc9d113a1d67e0a6da57a70682ea3ae";
 export const contractABI: any = [
   {
     inputs: [],
@@ -144,19 +149,24 @@ export default function EthersProvider() {
   const [contractData, setContractData] = useState<ContractDataType | null>(
     null
   );
+  const [winner, setWinner] = useState<Winner | null>(null);
 
   // Reading Contract Data:
   const ContractReader = async () => {
     const manager = await contract.manager();
     const players = await contract.getPlayers();
-    const winner = await contract.winner();
 
-    setContractData({ manager, players, winner });
+    setContractData({ manager, players });
+  };
+
+  const ReadingLotteryWinner = async () => {
+    const winner = await contract.winner();
+    setWinner(winner);
   };
 
   useEffect(() => {
     ContractReader();
   }, []);
 
-  return contractData;
+  return { ...contractData, winner, ReadingLotteryWinner };
 }
