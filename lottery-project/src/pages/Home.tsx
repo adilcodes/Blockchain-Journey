@@ -58,7 +58,7 @@ function Home() {
                 </th>
               </tr>
             </thead>
-            {participants?.length && !loading && (
+            {participants?.length && !loading ? (
               <tbody>
                 {participants?.map((p: participant, idx: number) => (
                   <tr key={idx} className="border-t">
@@ -67,6 +67,8 @@ function Home() {
                   </tr>
                 ))}
               </tbody>
+            ) : (
+              ""
             )}
           </table>
         </div>
