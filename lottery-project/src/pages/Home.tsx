@@ -1,7 +1,7 @@
 import { useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import EthersProvider from "../web3/ethersProvider";
-import { participateInLottery } from "../web3/ethersSigner";
+import EthersSigner from "../web3/ethersSigner";
 
 type participant = {
   name: string;
@@ -11,6 +11,7 @@ type participant = {
 function Home() {
   const [name, setName] = useState<string>("");
   const { players: participants, loading } = EthersProvider();
+  const { participateInLottery } = EthersSigner();
 
   return (
     <MainLayout>

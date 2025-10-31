@@ -1,6 +1,6 @@
 import MainLayout from "../layouts/MainLayout";
-import { pickWinner, resetLottery } from "../web3/ethersSigner";
 import EthersProvider from "../web3/ethersProvider";
+import EthersSigner from "../web3/ethersSigner";
 
 // Get MetaMask accounts:
 const accounts = await (window as any).ethereum.request({
@@ -8,7 +8,9 @@ const accounts = await (window as any).ethereum.request({
 });
 
 function PickWinner() {
-  const { manager, winner } = EthersProvider();
+  const { players, manager, winner } = EthersProvider();
+  const { pickWinner, resetLottery } = EthersSigner();
+
   // Getting Active MetaMask Account
   const activeAccount = accounts[0];
   const isOwner = manager?.toLowerCase() === activeAccount.toLowerCase();
@@ -20,12 +22,24 @@ function PickWinner() {
 
       {/* Pick Winner Button */}
       {isOwner && !winner?.name && (
-        <button
-          className="w-full mb-8 bg-green-600 text-white py-2 rounded font-semibold hover:bg-green-700 transition cursor-pointer"
-          onClick={pickWinner}
-        >
-          Pick Winner
-        </button>
+        <>
+          <button
+            className={`w-full mb-3.5 bg-green-600 text-white py-2 rounded font-semibold transition ${
+              players!.length < 3
+                ? "opacity-50 cursor-not-allowed"
+                : "opacity-100 cursor-pointer hover:bg-green-700"
+            }`}
+            onClick={pickWinner}
+            disabled={players!.length < 3}
+          >
+            Pick Winner
+          </button>
+          {players!.length < 3 && (
+            <div className="font-medium text-red-600 text-sm text-center mb-8">
+              At least 3 players are required to pick a winner.
+            </div>
+          )}
+        </>
       )}
 
       {/* Reset Lottery Button */}

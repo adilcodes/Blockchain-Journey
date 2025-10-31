@@ -10,20 +10,23 @@ const signer = await provider.getSigner();
 // Creating Contract Object
 const contract = new Contract(contractAddress, contractABI, signer);
 
-// Writing Data to the Contract (Example: participate function).
-// Participate In Lottery Function:
-export const participateInLottery = async (name: string) => {
-  await contract.participate(name, { value: 10 });
-};
+export default function EthersSigner() {
+  // const { ReadingLotteryPlayers, ReadingLotteryWinner } = EthersProvider();
 
-// Pick Winner Function:
-export const pickWinner = async () => {
-  const { ReadingLotteryWinner } = EthersProvider();
-  await contract.pickWinner();
-  await ReadingLotteryWinner();
-};
+  // Participate In Lottery Function:
+  const participateInLottery = async (name: string) => {
+    await contract.participate(name, { value: 10 });
+  };
 
-// Reset Lottery Function:
-export const resetLottery = async () => {
-  await contract.resetLottery();
-};
+  // Pick Winner Function:
+  const pickWinner = async () => {
+    await contract.pickWinner();
+  };
+
+  // Reset Lottery Function:
+  const resetLottery = async () => {
+    await contract.resetLottery();
+  };
+
+  return { participateInLottery, pickWinner, resetLottery };
+}

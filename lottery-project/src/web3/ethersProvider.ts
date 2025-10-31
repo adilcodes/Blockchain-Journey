@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
 import { JsonRpcProvider, Contract } from "ethers";
 
-// Data Type of the data coming from the contract:
-type ContractDataType = {
-  manager: string;
-  players: Array<{ name: string; playerAddress: string }>;
-};
-
-type Winner = {
+// Data Types of the data coming from the contract:
+type Player = {
   name: string;
   playerAddress: string;
 };
@@ -152,35 +147,50 @@ export const contractABI: any = [
 const contract = new Contract(contractAddress, contractABI, provider);
 
 export default function EthersProvider() {
-  // State to hold Contract Data:
-  const [contractData, setContractData] = useState<ContractDataType | null>(
-    null
-  );
-  const [winner, setWinner] = useState<Winner | null>(null);
+  // States to hold Contract Data:
+  const [players, setPlayers] = useState<Player[] | null>(null);
+  const [winner, setWinner] = useState<Player | null>(null);
+  const [manager, setManager] = useState<string | null>(null);
+
+  // Loading State:
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Reading Contract Data:
-  const ContractReader = async () => {
+  // Reading Players/Participants Data:
+  const ReadingLotteryPlayers = async () => {
     try {
-      const manager = await contract.manager();
-      const players = await contract.getPlayers();
-
-      setContractData({ manager, players });
+      const _players = await contract.getPlayers();
+      setPlayers(_players);
     } catch (error) {
-      console.error("Error reading contract data:", error);
+      console.error("Error reading players data:", error);
     } finally {
       setLoading(false);
     }
   };
 
+  // Reading Winner:
   const ReadingLotteryWinner = async () => {
     const winner = await contract.winner();
     setWinner(winner);
   };
 
+  // Reading Manager:
+  const ReadingLotteryManager = async () => {
+    const manager = await contract.manager();
+    setManager(manager);
+  };
+
   useEffect(() => {
-    ContractReader();
+    ReadingLotteryPlayers();
+    ReadingLotteryManager();
+    ReadingLotteryWinner();
   }, []);
 
-  return { ...contractData, winner, ReadingLotteryWinner, loading };
+  return {
+    players,
+    winner,
+    manager,
+    ReadingLotteryWinner,
+    ReadingLotteryPlayers,
+    loading,
+  };
 }
