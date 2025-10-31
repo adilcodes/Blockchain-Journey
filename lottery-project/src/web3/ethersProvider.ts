@@ -19,7 +19,7 @@ const provider: any = new JsonRpcProvider(
 
 // Deployed Contract Address and ABI
 export const contractAddress: string =
-  "0x47fe49286cc9d113a1d67e0a6da57a70682ea3ae";
+  "0x8ed85a5c0c2034291c596247e1045b5ea9fff0b4";
 export const contractABI: any = [
   {
     inputs: [],
@@ -119,6 +119,13 @@ export const contractABI: any = [
       },
     ],
     stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "resetLottery",
+    outputs: [],
+    stateMutability: "nonpayable",
     type: "function",
   },
   {

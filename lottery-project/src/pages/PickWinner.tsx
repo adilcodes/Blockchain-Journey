@@ -1,5 +1,5 @@
 import MainLayout from "../layouts/MainLayout";
-import { pickWinner } from "../web3/ethersSigner";
+import { pickWinner, resetLottery } from "../web3/ethersSigner";
 import EthersProvider from "../web3/ethersProvider";
 
 // Get MetaMask accounts:
@@ -19,12 +19,22 @@ function PickWinner() {
       <h2 className="text-xl font-semibold mb-8">Pick Winner</h2>
 
       {/* Pick Winner Button */}
-      {isOwner && (
+      {isOwner && !winner?.name && (
         <button
           className="w-full mb-8 bg-green-600 text-white py-2 rounded font-semibold hover:bg-green-700 transition cursor-pointer"
           onClick={pickWinner}
         >
           Pick Winner
+        </button>
+      )}
+
+      {/* Reset Lottery Button */}
+      {isOwner && winner?.name && (
+        <button
+          className="w-full mb-8 bg-red-600 text-white py-2 rounded font-semibold hover:bg-green-700 transition cursor-pointer"
+          onClick={resetLottery}
+        >
+          Reset Lottery
         </button>
       )}
 

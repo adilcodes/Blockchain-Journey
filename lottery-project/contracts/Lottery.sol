@@ -53,8 +53,12 @@ contract Lottery {
         uint index = r % players.length;
         winner = players[index];
         winner.playerAddress.transfer(getBalance());
+    }
+
+    function resetLottery() public {
         delete players; // This will initialize the players array back to 0.
+        delete winner; // Clear the Winner.
     }
 }
 
-// Deployed Contract Address: 0x47fe49286cc9d113a1d67e0a6da57a70682ea3ae
+// Deployed Contract Address: 0x8ed85a5c0c2034291c596247e1045b5ea9fff0b4

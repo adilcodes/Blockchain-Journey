@@ -22,3 +22,8 @@ export const pickWinner = async () => {
   await contract.pickWinner();
   await ReadingLotteryWinner();
 };
+
+// Reset Lottery Function:
+export const resetLottery = async () => {
+  await contract.resetLottery();
+};
