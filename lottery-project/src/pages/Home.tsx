@@ -10,7 +10,7 @@ type participant = {
 
 function Home() {
   const [name, setName] = useState<string>("");
-  const { players: participants } = EthersProvider();
+  const { players: participants, loading } = EthersProvider();
 
   return (
     <MainLayout>
@@ -42,7 +42,7 @@ function Home() {
         <div className="relative flex items-center mb-4">
           <h2 className="text-lg font-semibold">Participants</h2>
           {/* Circular spinner On Loading */}
-          {!participants && (
+          {!participants && loading && (
             <div className="absolute left-[102px] mt-px w-[13px] h-[13px] border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
           )}
         </div>
@@ -58,7 +58,7 @@ function Home() {
                 </th>
               </tr>
             </thead>
-            {participants?.length && (
+            {participants?.length && !loading && (
               <tbody>
                 {participants?.map((p: participant, idx: number) => (
                   <tr key={idx} className="border-t">

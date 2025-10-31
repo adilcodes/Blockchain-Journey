@@ -150,13 +150,20 @@ export default function EthersProvider() {
     null
   );
   const [winner, setWinner] = useState<Winner | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   // Reading Contract Data:
   const ContractReader = async () => {
-    const manager = await contract.manager();
-    const players = await contract.getPlayers();
+    try {
+      const manager = await contract.manager();
+      const players = await contract.getPlayers();
 
-    setContractData({ manager, players });
+      setContractData({ manager, players });
+    } catch (error) {
+      console.error("Error reading contract data:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const ReadingLotteryWinner = async () => {
@@ -168,5 +175,5 @@ export default function EthersProvider() {
     ContractReader();
   }, []);
 
-  return { ...contractData, winner, ReadingLotteryWinner };
+  return { ...contractData, winner, ReadingLotteryWinner, loading };
 }
