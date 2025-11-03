@@ -1,11 +1,6 @@
-import { useState, useEffect } from "react";
+import { useEffect, useContext } from "react";
 import { JsonRpcProvider, Contract } from "ethers";
-
-// Data Types of the data coming from the contract:
-type Player = {
-  name: string;
-  playerAddress: string;
-};
+import { AppContext } from "../contexts/AppContext";
 
 // Creating Provider to query/read the Ethereum network.
 const provider: any = new JsonRpcProvider(
@@ -147,16 +142,13 @@ export const contractABI: any = [
 const contract = new Contract(contractAddress, contractABI, provider);
 
 export default function EthersProvider() {
-  // States to hold Contract Data:
-  const [players, setPlayers] = useState<Player[] | null>(null);
-  const [winner, setWinner] = useState<Player | null>(null);
-  const [manager, setManager] = useState<string | null>(null);
-
-  // Loading State:
-  const [loading, setLoading] = useState<boolean>(true);
+  const { setPlayers, setWinner, setManager, setLoading } =
+    useContext<any>(AppContext);
 
   // Reading Players/Participants Data:
   const ReadingLotteryPlayers = async () => {
+    setPlayers([]); // Clear current players
+    setLoading(true); // Set loading to true
     try {
       const _players = await contract.getPlayers();
       setPlayers(_players);
@@ -186,11 +178,7 @@ export default function EthersProvider() {
   }, []);
 
   return {
-    players,
-    winner,
-    manager,
     ReadingLotteryWinner,
     ReadingLotteryPlayers,
-    loading,
   };
 }

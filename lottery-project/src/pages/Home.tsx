@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import MainLayout from "../layouts/MainLayout";
-import EthersProvider from "../web3/ethersProvider";
 import EthersSigner from "../web3/ethersSigner";
+import { AppContext } from "../contexts/AppContext";
 
 type participant = {
   name: string;
@@ -10,7 +10,7 @@ type participant = {
 
 function Home() {
   const [name, setName] = useState<string>("");
-  const { players: participants, loading } = EthersProvider();
+  const { players: participants, loading } = useContext<any>(AppContext);
   const { participateInLottery } = EthersSigner();
 
   return (
@@ -33,7 +33,10 @@ function Home() {
               : "cursor-pointer opacity-100"
           }`}
           disabled={!name}
-          onClick={() => participateInLottery(name)}
+          onClick={() => {
+            participateInLottery(name);
+            setName("");
+          }}
         >
           Participate in the Lottery
         </button>
@@ -43,7 +46,7 @@ function Home() {
         <div className="relative flex items-center mb-4">
           <h2 className="text-lg font-semibold">Participants</h2>
           {/* Circular spinner On Loading */}
-          {!participants && loading && (
+          {!participants.length && loading && (
             <div className="absolute left-[102px] mt-px w-[13px] h-[13px] border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
           )}
         </div>
@@ -59,7 +62,7 @@ function Home() {
                 </th>
               </tr>
             </thead>
-            {participants?.length && !loading ? (
+            {participants.length && !loading ? (
               <tbody>
                 {participants?.map((p: participant, idx: number) => (
                   <tr key={idx} className="border-t">

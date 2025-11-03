@@ -11,21 +11,30 @@ const signer = await provider.getSigner();
 const contract = new Contract(contractAddress, contractABI, signer);
 
 export default function EthersSigner() {
-  // const { ReadingLotteryPlayers, ReadingLotteryWinner } = EthersProvider();
+  const { ReadingLotteryPlayers, ReadingLotteryWinner } = EthersProvider();
 
   // Participate In Lottery Function:
   const participateInLottery = async (name: string) => {
-    await contract.participate(name, { value: 10 });
+    const tx = await contract.participate(name, { value: 10 }); // Send tx
+    await tx.wait(); // Wait for mining
+    await ReadingLotteryPlayers(); // Read updated players
   };
 
   // Pick Winner Function:
   const pickWinner = async () => {
-    await contract.pickWinner();
+    const tx = await contract.pickWinner(); // Send tx
+    await tx.wait(); // Wait for mining
+    await ReadingLotteryWinner(); // Read winner
   };
 
   // Reset Lottery Function:
   const resetLottery = async () => {
-    await contract.resetLottery();
+    let is_confirmed = confirm("Are you sure you want to reset the lottery?");
+    if (!is_confirmed) return;
+    const tx = await contract.resetLottery(); // Send tx
+    await tx.wait(); // Wait for mining
+    await ReadingLotteryWinner(); // Read Empty winner
+    await ReadingLotteryPlayers(); // Read Empty players
   };
 
   return { participateInLottery, pickWinner, resetLottery };

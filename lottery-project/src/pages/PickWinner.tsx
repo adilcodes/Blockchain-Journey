@@ -1,6 +1,7 @@
+import { useContext } from "react";
 import MainLayout from "../layouts/MainLayout";
-import EthersProvider from "../web3/ethersProvider";
 import EthersSigner from "../web3/ethersSigner";
+import { AppContext } from "../contexts/AppContext";
 
 // Get MetaMask accounts:
 const accounts = await (window as any).ethereum.request({
@@ -8,7 +9,7 @@ const accounts = await (window as any).ethereum.request({
 });
 
 function PickWinner() {
-  const { players, manager, winner } = EthersProvider();
+  const { players, manager, winner } = useContext<any>(AppContext);
   const { pickWinner, resetLottery } = EthersSigner();
 
   // Getting Active MetaMask Account
@@ -45,7 +46,7 @@ function PickWinner() {
       {/* Reset Lottery Button */}
       {isOwner && winner?.name && (
         <button
-          className="w-full mb-8 bg-red-600 text-white py-2 rounded font-semibold hover:bg-green-700 transition cursor-pointer"
+          className="w-full mb-8 bg-red-600 text-white py-2 rounded font-semibold hover:bg-red-700 transition cursor-pointer"
           onClick={resetLottery}
         >
           Reset Lottery
