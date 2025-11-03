@@ -12,7 +12,9 @@ function MainLayout({ children }: Props) {
       {/* Menu Bar Start */}
       <nav className="bg-white shadow-sm">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="text-xl font-bold text-gray-800">Lottery DApp</div>
+          <Link to="/" className="text-xl font-bold text-gray-800">
+            Lottery DApp
+          </Link>
           <div className="flex space-x-6">
             <Link
               to="/"
