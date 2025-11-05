@@ -1,5 +1,7 @@
+import Practice from "./Practice";
+
 function App() {
-  return <div>App</div>;
+  return <Practice />;
 }
 
 export default App;
