@@ -26,7 +26,8 @@ function ReadContract() {
   const [owner, balance] = data || [];
 
   return (
-    <div className="flex justify-center items-center flex-col min-h-[500px]">
+    <div className="flex justify-center items-center flex-col min-h-[350px]">
+      <p className="text-center font-bold text-[20px] mb-3">--- Read Contract ---</p>
       {/* Contract Owner */}
       <p className="text-center">
         <span className="font-semibold">Contract Owner: </span>

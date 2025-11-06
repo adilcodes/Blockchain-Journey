@@ -14,7 +14,7 @@ function Practice() {
   // console.log("Configured Connectors: ", connectors);
 
   return (
-    <div className="flex justify-center items-center flex-col min-h-[500px]">
+    <div className="flex justify-center items-center flex-col min-h-[350px]">
       {/* Wallet Address and Balance */}
       {address && (
         <>
@@ -47,14 +47,14 @@ function Practice() {
       {!address ? (
         <button
           onClick={() => connect({ connector: injected() })}
-          className="rounded-lg w-[140px] h-[45px] bg-[#0385d6] hover:bg-[#006eb2] duration-200 text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer"
+          className="rounded-lg w-[140px] h-[45px] bg-[#0385d6] hover:bg-[#006eb2] duration-200 text-[#ffffff] text-[15.5px] font-medium mt-3 cursor-pointer"
         >
           Connect Wallet
         </button>
       ) : (
         <button
           onClick={() => disconnect()}
-          className="rounded-lg w-[150px] h-[45px] bg-red-500 hover:bg-red-600 duration-200 text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer"
+          className="rounded-lg w-[150px] h-[45px] bg-red-500 hover:bg-red-600 duration-200 text-[#ffffff] text-[15.5px] font-medium mt-3 cursor-pointer"
         >
           Disconnect Wallet
         </button>
