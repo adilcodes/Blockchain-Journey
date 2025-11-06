@@ -1,4 +1,4 @@
-import { useAccount, useConnect, useDisconnect, useBalance } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useBalance, useGasPrice, useConnectors } from "wagmi";
 import { injected } from "wagmi/connectors"; // This connector is for browser wallets that inject themselves into the page (like MetaMask, Coinbase Wallet extension, etc.).
 
 function Practice() {
@@ -8,6 +8,10 @@ function Practice() {
     address: address,
   }); // To Get Wallet Account Balance
   const { disconnect } = useDisconnect(); // To Disconnect Wallet
+  const { data: gasPrice } = useGasPrice() // To Get Current Gas Price In Weis
+  // console.log("Current Gas Price In Weis: ", gasPrice);
+  const connectors = useConnectors(); // To Get configured connectors
+  // console.log("Configured Connectors: ", connectors);
 
   return (
     <div className="flex justify-center items-center flex-col min-h-[500px]">
@@ -61,3 +65,4 @@ function Practice() {
 
 export default Practice;
 // Done: [Getting Started, createConfig, Chains, Connectors(MetaMask)]
+// Left: [Read and Write Contracts]
