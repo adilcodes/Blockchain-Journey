@@ -1,9 +1,16 @@
-import { useAccount, useConnect, useBalance } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useBalance } from "wagmi";
+import { injected } from "wagmi/connectors"; // This connector is for browser wallets that inject themselves into the page (like MetaMask, Coinbase Wallet extension, etc.).
 
 function Practice() {
-  const { address, chain, status } = useAccount();
+  const { address, chain, status } = useAccount(); // Gives Wallet Account Information
+  const { connect } = useConnect(); // To Connect Wallet
+  const { data } = useBalance({
+    address: address,
+  }); // To Get Wallet Account Balance
+  const { disconnect } = useDisconnect(); // To Disconnect Wallet
+
   return (
-    <div className="flex justify-center items-center flex-col h-[500px]">
+    <div className="flex justify-center items-center flex-col min-h-[500px]">
       {/* Wallet Address and Balance */}
       {address && (
         <>
@@ -13,7 +20,9 @@ function Practice() {
           </p>
           <p className="text-center">
             <span className="font-semibold">Wallet Balance: </span>
-            <span className="font-medium">0 {chain?.nativeCurrency.name}</span>
+            <span className="font-medium">
+              {data?.formatted || 0} {chain?.nativeCurrency.name}
+            </span>
           </p>
         </>
       )}
@@ -32,11 +41,17 @@ function Practice() {
       </div>
 
       {!address ? (
-        <button className="rounded-lg w-[140px] h-[45px] bg-[#0385d6] text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer">
+        <button
+          onClick={() => connect({ connector: injected() })}
+          className="rounded-lg w-[140px] h-[45px] bg-[#0385d6] hover:bg-[#006eb2] duration-200 text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer"
+        >
           Connect Wallet
         </button>
       ) : (
-        <button className="rounded-lg w-[150px] h-[45px] bg-red-500 text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer">
+        <button
+          onClick={() => disconnect()}
+          className="rounded-lg w-[150px] h-[45px] bg-red-500 hover:bg-red-600 duration-200 text-[#ffffff] text-[15.5px] font-medium justify-center mt-3 cursor-pointer"
+        >
           Disconnect Wallet
         </button>
       )}
