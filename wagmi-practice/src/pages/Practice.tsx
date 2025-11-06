@@ -64,5 +64,5 @@ function Practice() {
 }
 
 export default Practice;
-// Done: [Getting Started, createConfig, Chains, Connectors(MetaMask)]
-// Left: [Read and Write Contracts]
+// Done: [Getting Started, createConfig, Chains, Connectors(MetaMask), Read Contracts]
+// Left: [ Write Contracts]
