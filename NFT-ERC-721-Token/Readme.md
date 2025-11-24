@@ -23,7 +23,7 @@
 ###
 
 <div align="left">
-  <img height="200" src="https://i.imgflip.com/65efzo.gif"  />
+  <img height="300" src="ERC721Token.png"  />
 </div>
 
 ###
